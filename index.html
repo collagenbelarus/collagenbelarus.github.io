@@ -61,22 +61,22 @@ body{font-family:'Manrope',-apple-system,Arial,sans-serif;color:var(--ink);backg
 .brand{font-weight:800;color:var(--teal);font-size:15px;letter-spacing:-.01em}
 .back{border:0;background:none;color:var(--muted);font:600 14px 'Manrope',Arial,sans-serif;cursor:pointer;padding:8px 0;visibility:hidden}
 .back.show{visibility:visible}
-.progress{height:6px;background:var(--teal-soft);border-radius:99px;overflow:hidden;margin:6px 0 22px}
+.progress{height:6px;background:var(--teal-soft);border-radius:99px;overflow:hidden;margin:6px 0 16px}
 .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--turq),var(--tg));border-radius:99px;transition:width .3s ease}
 .screen{display:none;flex:1;flex-direction:column;animation:in .25s ease}
 .screen.on{display:flex}
 @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .eyebrow{color:var(--tg);letter-spacing:.02em;font-weight:700;font-size:13px;margin-bottom:8px}
-h1{font-size:28px;line-height:1.15;color:var(--teal);font-weight:800;letter-spacing:-.015em;margin-bottom:12px}
+h1{font-size:26px;line-height:1.15;color:var(--teal);font-weight:800;letter-spacing:-.015em;margin-bottom:8px}
 h2{font-size:23px;line-height:1.2;color:var(--teal);font-weight:800;letter-spacing:-.01em;margin-bottom:6px}
 h3{font-size:17px;line-height:1.25;color:var(--teal);font-weight:800;margin-bottom:10px}
-.sub{color:var(--muted);font-size:16px;margin-bottom:20px}
-.hero-pic{border-radius:18px;aspect-ratio:3/2;margin:4px 0 16px;overflow:hidden}
+.sub{color:var(--muted);font-size:15px;margin-bottom:14px}
+.hero-pic{border-radius:16px;aspect-ratio:2.5/1;margin:0 0 12px;overflow:hidden}
 .hero-pic img{width:100%;height:100%;object-fit:cover;object-position:60% 60%;display:block}
-.about{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:20px}
+.about{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:12px}
 .about h3{font-size:15px;margin-bottom:6px}
-.about p{font-size:14.5px;line-height:1.5;color:var(--ink)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.about p{font-size:14px;line-height:1.45;color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .tags span{background:#fff;border:1px solid var(--line);color:var(--teal);font-weight:700;font-size:12.5px;padding:5px 10px;border-radius:99px}
 .opts{display:grid;gap:10px}
 .opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:15px 16px;font:600 16px/1.3 'Manrope',Arial,sans-serif;cursor:pointer;transition:border-color .15s,background .15s}
@@ -84,8 +84,10 @@ h3{font-size:17px;line-height:1.25;color:var(--teal);font-weight:800;margin-bott
 .opt.sel{border-color:var(--tg);background:var(--teal-soft)}
 .opt .ic{font-size:22px;flex:none;width:28px;text-align:center}
 .opt small{display:block;font-weight:500;color:var(--muted);font-size:13.5px;margin-top:2px}
-.multi .opt{padding:13px 14px}
-.multi .opt .ck{flex:none;width:22px;height:22px;border:2px solid var(--line);border-radius:6px;margin-left:auto;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:800}
+.opts.multi{grid-template-columns:1fr 1fr;gap:8px}
+.multi .opt{position:relative;flex-direction:column;align-items:flex-start;gap:4px;padding:10px 28px 10px 12px;font-size:14.5px;line-height:1.25;min-height:72px}
+.multi .opt .ic{width:auto;font-size:20px}
+.multi .opt .ck{position:absolute;top:8px;right:8px;width:20px;height:20px;border:2px solid var(--line);border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:800}
 .multi .opt.sel .ck{background:var(--tg);border-color:var(--tg)}
 .multi .opt.sel .ck:after{content:"✓"}
 .spacer{flex:1;min-height:16px}
@@ -97,19 +99,19 @@ h3{font-size:17px;line-height:1.25;color:var(--teal);font-weight:800;margin-bott
 .btn.next{margin-top:16px;position:sticky;bottom:calc(12px + env(safe-area-inset-bottom))}
 .note{color:var(--muted);font-size:13px;text-align:center;margin-top:8px}
 /* результат */
-.why{border:2px solid var(--turq);border-radius:18px;padding:18px;margin-bottom:14px}
-.why ul{list-style:none;display:grid;gap:12px}
-.why li{font-size:15px;line-height:1.45;padding-left:30px;position:relative}
+.why{border:2px solid var(--turq);border-radius:18px;padding:16px;margin-bottom:12px}
+.why ul{list-style:none;display:grid;gap:10px}
+.why li{font-size:14.5px;line-height:1.45;padding-left:30px;position:relative}
 .why li b{color:var(--teal)}
 .why li .e{position:absolute;left:0;top:0;font-size:18px}
-.age{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:14.5px;color:var(--muted)}
+.age{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:14.5px;color:var(--muted)}
 .age b{color:var(--teal)}
-.diff{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+.diff{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
 .diff ul{list-style:none;display:grid;gap:9px}
 .diff li{font-size:14.5px;padding-left:26px;position:relative;line-height:1.45}
 .diff li:before{content:"✓";position:absolute;left:0;top:2px;width:18px;height:18px;border-radius:50%;background:var(--turq);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
-.course{border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
-.course img{display:block;width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:12px}
+.course{border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.course img{display:block;width:100%;height:110px;object-fit:cover;border-radius:12px;margin-bottom:12px}
 .course p.lead{font-size:14.5px;color:var(--muted);margin-bottom:12px}
 .plans{display:grid;gap:10px}
 .plan{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:2px solid var(--line);border-radius:14px;padding:14px;background:#fff;cursor:pointer;font:inherit;color:inherit}
@@ -124,12 +126,11 @@ h3{font-size:17px;line-height:1.25;color:var(--teal);font-weight:800;margin-bott
 .plan .pr s{font-size:12.5px;color:var(--muted)}
 .plan .pr small{display:block;font-size:12px;color:var(--muted)}
 .badge{display:inline-block;background:var(--turq);color:#fff;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;margin-bottom:4px}
-.promo{background:var(--teal);color:#fff;border-radius:16px;padding:16px;margin-bottom:14px;display:none}
+.promo{background:var(--teal);color:#fff;border-radius:12px;padding:8px 12px;font-size:14px;font-weight:600;text-align:center;display:none}
 .promo.on{display:block}
-.promo .code{display:inline-block;background:#fff;color:var(--teal);font-weight:800;letter-spacing:.06em;padding:4px 10px;border-radius:8px;margin:0 2px}
 .promo .timer{font-variant-numeric:tabular-nums;font-weight:800;color:var(--turq)}
-.promo p{font-size:14.5px;line-height:1.45}
-.ctas{display:grid;gap:10px}
+/* кнопка Telegram всегда видна внизу экрана результата */
+.ctas{display:grid;gap:8px;position:sticky;bottom:0;z-index:2;background:linear-gradient(rgba(255,255,255,0),#fff 16px);padding:16px 0 calc(8px + env(safe-area-inset-bottom));margin-top:-4px}
 .legal{color:var(--muted);font-size:11.5px;line-height:1.45;text-align:center;margin-top:18px}
 .legal a{color:var(--muted)}
 /* «Перезвоните мне» — включится, когда будет WORKER_URL */
@@ -160,12 +161,11 @@ h3{font-size:17px;line-height:1.25;color:var(--teal);font-weight:800;margin-bott
   <section class="screen on" data-step="0">
     <div class="eyebrow" id="h-eye">Бесплатный подбор · 1 минута</div>
     <h1 id="h-title">Какой коллаген подойдёт именно вам?</h1>
-    <p class="sub" id="h-sub">4 вопроса — подберём курс под вашу задачу, объясним, почему он подойдёт, и дадим персональную скидку.</p>
+    <p class="sub" id="h-sub">4 вопроса — подберём курс под вашу задачу и дадим персональную скидку.</p>
     <div class="hero-pic"><img src="img/quiz-hero.jpg" alt="Семья на кухне, банки «Первый Живой Коллаген»"></div>
     <div class="about">
       <h3>Что такое «Первый Живой Коллаген»</h3>
-      <p>Пищевой bio-комплекс для здоровья суставов, связок и сосудов, крепкого мышечного каркаса, молодости и упругости кожи, качественного состояния волос и ногтей. Работает комплексно на весь организм благодаря пептидам коллагена I, II и III типов в сочетании с эластином, макро- и микроэлементами в природных соотношениях.</p>
-      <div class="tags"><span>Легко усваивается</span><span>Накопительное действие</span><span>Готовое желе</span></div>
+      <p>Готовое желе с коллагеном I, II, III типа и эластином. Легко усваивается и работает на кожу, волосы, суставы и сосуды.</p>
     </div>
     <div class="spacer"></div>
     <button class="btn" type="button" data-next id="h-btn">Подобрать мой курс →</button>
@@ -198,16 +198,16 @@ h3{font-size:17px;line-height:1.25;color:var(--teal);font-weight:800;margin-bott
   <section class="screen" data-step="3" data-multi="pains">
     <div class="eyebrow">Вопрос 3 из 4</div>
     <h2>Что из этого вы замечаете?</h2>
-    <p class="sub">Это частые признаки нехватки коллагена. Отметьте всё, что про вас.</p>
+    <p class="sub">Можно выбрать несколько.</p>
     <div class="opts multi">
-      <button class="opt" type="button" data-v="dry"><span class="ic">💧</span><span>Сухость и стянутость кожи</span><span class="ck"></span></button>
-      <button class="opt" type="button" data-v="wrinkle"><span class="ic">✨</span><span>Морщины, кожа теряет упругость</span><span class="ck"></span></button>
-      <button class="opt" type="button" data-v="hair"><span class="ic">💇‍♀️</span><span>Выпадают или истончаются волосы</span><span class="ck"></span></button>
-      <button class="opt" type="button" data-v="nails"><span class="ic">💅</span><span>Ломкие, слоящиеся ногти</span><span class="ck"></span></button>
-      <button class="opt" type="button" data-v="joints"><span class="ic">🦵</span><span>Хруст, дискомфорт в суставах</span><span class="ck"></span></button>
-      <button class="opt" type="button" data-v="sport"><span class="ic">🏃‍♀️</span><span>Долго восстанавливаюсь после нагрузок</span><span class="ck"></span></button>
-      <button class="opt" type="button" data-v="energy"><span class="ic">🌙</span><span>Мало энергии, неглубокий сон</span><span class="ck"></span></button>
-      <button class="opt" type="button" data-v="none"><span class="ic">🌿</span><span>Пока ничего — хочу профилактику</span><span class="ck"></span></button>
+      <button class="opt" type="button" data-v="dry"><span class="ic">💧</span><span>Сухость кожи</span><span class="ck"></span></button>
+      <button class="opt" type="button" data-v="wrinkle"><span class="ic">✨</span><span>Морщины, дряблость</span><span class="ck"></span></button>
+      <button class="opt" type="button" data-v="hair"><span class="ic">💇‍♀️</span><span>Выпадают волосы</span><span class="ck"></span></button>
+      <button class="opt" type="button" data-v="nails"><span class="ic">💅</span><span>Ломкие ногти</span><span class="ck"></span></button>
+      <button class="opt" type="button" data-v="joints"><span class="ic">🦵</span><span>Хруст в суставах</span><span class="ck"></span></button>
+      <button class="opt" type="button" data-v="sport"><span class="ic">🏃‍♀️</span><span>Тяжело после нагрузок</span><span class="ck"></span></button>
+      <button class="opt" type="button" data-v="energy"><span class="ic">🌙</span><span>Мало сил, плохой сон</span><span class="ck"></span></button>
+      <button class="opt" type="button" data-v="none"><span class="ic">🌿</span><span>Профилактика</span><span class="ck"></span></button>
     </div>
     <button class="btn next" type="button" id="pains-next" disabled>Дальше →</button>
   </section>
@@ -216,7 +216,7 @@ h3{font-size:17px;line-height:1.25;color:var(--teal);font-weight:800;margin-bott
   <section class="screen" data-step="4" data-q="age">
     <div class="eyebrow">Вопрос 4 из 4</div>
     <h2>Сколько вам лет?</h2>
-    <p class="sub">С возрастом выработка коллагена меняется — учтём это в рекомендации.</p>
+    <p class="sub">Учтём это в рекомендации.</p>
     <div class="opts">
       <button class="opt" type="button" data-v="u25"><span>до 25</span></button>
       <button class="opt" type="button" data-v="25"><span>25–34</span></button>
@@ -229,8 +229,7 @@ h3{font-size:17px;line-height:1.25;color:var(--teal);font-weight:800;margin-bott
   <!-- 5. Результат -->
   <section class="screen" data-step="5">
     <div class="eyebrow">Ваш подбор готов</div>
-    <h2 id="r-title">Вам подойдёт курс «Первого Живого Коллагена» на 3 месяца</h2>
-    <p class="sub" id="r-sub"></p>
+    <h2 id="r-title">Вам подойдёт курс на 3 месяца</h2>
 
     <div class="why">
       <h3>Как он поможет именно вам</h3>
@@ -239,34 +238,28 @@ h3{font-size:17px;line-height:1.25;color:var(--teal);font-weight:800;margin-bott
     </div>
 
     <div class="diff">
-      <h3 id="r-diff-h">Почему именно «Первый Живой Коллаген»</h3>
+      <h3 id="r-diff-h">Почему «Первый Живой Коллаген»</h3>
       <ul>
-        <li><b>Коллаген I, II и III типа + натуральный эластин</b> — сразу для кожи, суставов, связок и сосудов.</li>
-        <li><b>Без высокотемпературной обработки</b> — поэтому хорошо усваивается: отклик организма у 100% участников исследования уже через 21 день.</li>
-        <li><b>В составе только гидролизат коллагена и вода</b> — без ГМО, глютена и добавленного сахара.</li>
-        <li><b>Готовое желе</b> — ложка утром, ничего не нужно разводить.</li>
-        <li><b>Пищевой продукт, а не БАД.</b> Собственное производство по стандартам ISO и HACCP.</li>
+        <li><b>Коллаген I, II, III типа + эластин</b> — сразу для кожи, суставов, связок и сосудов.</li>
+        <li><b>Без высокотемпературной обработки</b> — отклик у 100% участников исследования через 21 день.</li>
+        <li><b>Готовое желе без сахара и ГМО</b> — ложка утром. Пищевой продукт, не БАД.</li>
       </ul>
     </div>
 
     <div class="course">
       <img src="img/quiz-jars.jpg" alt="Банки «Первый Живой Коллаген»">
       <h3 id="r-course-h">Рекомендуем курс от 3 месяцев</h3>
-      <p class="lead" id="r-course-p">Коллаген работает накопительно: первые изменения обычно заметны через 3–8 недель, а к 3-му месяцу результат закрепляется. Поэтому важен именно курс, а не одна банка.</p>
+      <p class="lead" id="r-course-p">Коллаген работает накопительно: первые изменения — через 3–8 недель, к 3-му месяцу результат закрепляется.</p>
       <div class="plans" id="r-plans"></div>
     </div>
 
-    <div class="promo" id="promo">
-      <p>🎁 <b>Вам доступна персональная скидка −<span id="promo-pct"></span>%</b> на курс. Она действует 24 часа — заберите её в Telegram.</p>
-      <p style="margin-top:6px">Осталось <span class="timer" id="promo-timer">24:00:00</span></p>
-    </div>
-
     <div class="ctas">
+      <div class="promo" id="promo">🎁 Ваша скидка −<span id="promo-pct"></span>% · осталось <span class="timer" id="promo-timer">24:00:00</span></div>
       <a class="btn tg" id="tg" href="#" target="_blank" rel="noopener">
         <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.5c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.1 13.1l-4.9-1.5c-1-.3-1.1-1 .2-1.6L20.6 2.9c.9-.3 1.6.2 1.3 1.4z"/></svg>
         <span id="tg-txt">Оформить курс в Telegram</span>
       </a>
-      <p class="note" style="margin-top:0">Откроется Telegram → нажмите «Запустить». Там закрепим скидку и поможем оформить заказ — без лишних вопросов.</p>
+      <p class="note" style="margin-top:0">Откроется Telegram → нажмите «Запустить»</p>
     </div>
 
     <div class="alt">
@@ -293,14 +286,14 @@ var BH_START = 'c1795514778131-ds';    // ← код запуска воронк
 // варианты курса (цены сверены с collagenbelarus.by 08.12.2026); code — метка для бота
 var PRODUCTS = {
   kg1:   {name:'1 кг без вкуса', sub:'одна банка на весь курс · самый выгодный', price:244, day:'≈ 2,7 BYN в день', code:'k1_'},
-  g500:  {name:'2 банки по 500 г со вкусом', sub:'малина, вишня, гранат, мандарин и другие · 170 BYN за банку', price:340, day:'≈ 3,8 BYN в день', code:'k500_'},
+  g500:  {name:'2 банки по 500 г со вкусом', sub:'малина, вишня, гранат и др. · 170 BYN за банку', price:340, day:'≈ 3,8 BYN в день', code:'k500_'},
   set2:  {name:'«Формула здоровья»: 2 банки по 1 кг', sub:'курс на 3 месяца для двоих · выгоднее, чем 2 × 244 BYN', price:439, day:'≈ 2,4 BYN в день на человека', code:'kf_'},
 };
 
 // Вариант шапки. Принудительно: ?h=c / ?h=a
 var HEADS = {
-  a:{eye:'Тест · 4 вопроса · 1 минута', t:'Хочется снова узнавать себя в зеркале?', s:'Ответьте на 4 вопроса — подберём курс коллагена под вашу задачу, объясним, почему он подойдёт, и дадим персональную скидку.', b:'Подобрать мой курс →'},
-  c:{eye:'Бесплатный подбор · 1 минута', t:'Какой коллаген подойдёт именно вам?', s:'4 вопроса — подберём курс под вашу задачу, объясним, почему он подойдёт, и дадим персональную скидку.', b:'Подобрать мой курс →'}
+  a:{eye:'Тест · 4 вопроса · 1 минута', t:'Хочется снова узнавать себя в зеркале?', s:'4 вопроса — подберём курс под вашу задачу и дадим персональную скидку.', b:'Подобрать мой курс →'},
+  c:{eye:'Бесплатный подбор · 1 минута', t:'Какой коллаген подойдёт именно вам?', s:'4 вопроса — подберём курс под вашу задачу и дадим персональную скидку.', b:'Подобрать мой курс →'}
 };
 var TEST = ['c'];
 var H = (new URLSearchParams(location.search).get('h')||'').toLowerCase();
@@ -364,43 +357,42 @@ document.querySelectorAll('.screen[data-q]').forEach(function(s){
 
 // как коллаген работает с каждой болью — одно предложение
 var WHY = {
-  dry:    ['💧','Сухость кожи.','Коллаген I и III типа — основа дермы, он помогает коже удерживать влагу. В исследовании увлажнённость кожи выросла на 11,6% за 3 месяца.'],
-  wrinkle:['✨','Морщины и упругость.','Пептиды коллагена и натуральный эластин — строительный материал для упругой кожи: толщина дермы +12,5% за 3 месяца в исследовании.'],
-  hair:   ['💇‍♀️','Волосы.','Коллаген даёт аминокислоты для крепких волос: в исследовании диаметр волоса вырос на 28,6%, а густота — на 19%.'],
-  nails:  ['💅','Ногти.','Ногти обновляются быстрее волос, поэтому изменения на них часто видны первыми: меньше ломаются и слоятся.'],
-  joints: ['🦵','Суставы.','Коллаген II типа — основной белок хряща. В исследованиях дискомфорт снижался уже через месяц, а к 3–6 месяцу эффект усиливался.'],
-  sport:  ['🏃‍♀️','Восстановление.','Связки и сухожилия во многом состоят из коллагена. У спортсменов в исследовании боль в ахилловом сухожилии снизилась на 41%.'],
-  energy: ['🌙','Энергия и сон.','Коллаген богат глицином: при ежедневном приёме организм получает полный набор аминокислот — многие отмечают крепче сон и больше сил.'],
-  none:   ['🌿','Профилактика.','Коллаген — главный белок кожи, суставов, связок и сосудов. Ежедневная ложка желе даёт организму строительный материал заранее, а не когда что-то начнёт беспокоить.']
+  dry:    ['💧','Сухость кожи.','Коллаген I и III типа удерживает влагу: +11,6% увлажнённости за 3 месяца.'],
+  wrinkle:['✨','Морщины.','Пептиды коллагена и эластин: толщина дермы +12,5% за 3 месяца.'],
+  hair:   ['💇‍♀️','Волосы.','Диаметр волоса +28,6%, густота +19% в исследовании.'],
+  nails:  ['💅','Ногти.','Изменения на них обычно заметны первыми: меньше ломаются и слоятся.'],
+  joints: ['🦵','Суставы.','Коллаген II типа — основа хряща: дискомфорт снижается уже через месяц.'],
+  sport:  ['🏃‍♀️','Восстановление.','Коллаген — основа связок: у спортсменов боль в ахилловом сухожилии −41%.'],
+  energy: ['🌙','Энергия и сон.','Коллаген богат глицином — многие отмечают крепче сон и больше сил.'],
+  none:   ['🌿','Профилактика.','Ложка желе в день даёт коже, суставам и сосудам строительный материал заранее.']
 };
 var AGE = {
-  u25:'<b>До 25 лет</b> коллаген вырабатывается в полную силу — самое время его сохранить, особенно при спорте, стрессе и диетах.',
-  '25':'<b>После 25 лет</b> выработка собственного коллагена начинает снижаться — примерно на 1% в год. Первыми это замечают кожа и суставы.',
-  '35':'<b>К 35–44 годам</b> собственного коллагена вырабатывается заметно меньше, чем в 20 лет, — изменения уже видны в зеркале и ощущаются в движении.',
-  '45':'<b>После 45 лет</b>, а у женщин особенно в период менопаузы, коллаген теряется быстрее всего. Исследования кожи и волос с «Первым Живым Коллагеном» проводили как раз у женщин 45–55 лет.',
-  '55':'<b>После 55 лет</b> собственного коллагена вырабатывается в разы меньше, чем в молодости, поэтому важно получать его с питанием каждый день.'
+  u25:'<b>До 25 лет</b> коллаген вырабатывается в полную силу — самое время его сохранить.',
+  '25':'<b>После 25 лет</b> выработка коллагена падает примерно на 1% в год.',
+  '35':'<b>К 35–44 годам</b> коллагена вырабатывается заметно меньше, чем в 20 лет.',
+  '45':'<b>После 45 лет</b> коллаген теряется быстрее всего — исследования проводили как раз у женщин 45–55 лет.',
+  '55':'<b>После 55 лет</b> коллагена вырабатывается в разы меньше — важно получать его с едой каждый день.'
 };
 var DIFF_H = {
-  n:'Почему стоит начать именно с «Первого Живого Коллагена»',
-  o:'Чем он отличается от коллагена, который вы пробовали',
-  p:'Вы уже знаете наш коллаген — напомним, почему он работает'
+  n:'Почему «Первый Живой Коллаген»',
+  o:'Чем он отличается от других',
+  p:'Почему он работает'
 };
 var PAIN_TXT = {dry:'сухость кожи', wrinkle:'морщины', hair:'выпадение волос', nails:'ломкие ногти', joints:'дискомфорт в суставах', sport:'долгое восстановление', energy:'мало энергии', none:'профилактика'};
 
 function result(){
   var who = ans.who, pains = ans.pains.length ? ans.pains : ['none'];
   // заголовок и подзаголовок
-  var t = document.getElementById('r-title'), s = document.getElementById('r-sub');
-  if(who==='f'){ t.textContent = 'Вам подойдёт семейный курс «Первого Живого Коллагена» на 3 месяца'; }
-  else if(who==='g'){ t.textContent = 'Подарок, который работает: курс «Первого Живого Коллагена» на 3 месяца'; }
-  else { t.textContent = 'Вам подойдёт курс «Первого Живого Коллагена» на 3 месяца'; }
-  s.textContent = 'Вы отметили: ' + pains.map(function(p){return PAIN_TXT[p]}).join(', ') + '. Вот как курс работает именно с этим.';
+  var t = document.getElementById('r-title');
+  if(who==='f'){ t.textContent = 'Вам подойдёт семейный курс на 3 месяца'; }
+  else if(who==='g'){ t.textContent = 'Подарок, который работает: курс на 3 месяца'; }
+  else { t.textContent = 'Вам подойдёт курс на 3 месяца'; }
   document.getElementById('r-why').innerHTML = pains.map(function(p){ var w = WHY[p]; return '<li><span class="e">'+w[0]+'</span><b>'+w[1]+'</b> '+w[2]+'</li>'; }).join('');
   document.getElementById('r-age').innerHTML = AGE[ans.age] || '';
   document.getElementById('r-diff-h').textContent = DIFF_H[ans.exp] || DIFF_H.n;
   if(ans.exp==='p'){
     document.getElementById('r-course-h').textContent = 'Продолжайте без перерыва';
-    document.getElementById('r-course-p').textContent = 'Коллаген работает накопительно: регулярный приём закрепляет и усиливает результат. Длительность зависит от возраста, состояния и цели.';
+    document.getElementById('r-course-p').textContent = 'Регулярный приём закрепляет и усиливает результат.';
   }
   // варианты курса
   var list = who==='f' ? ['set2','kg1'] : ['kg1','g500'];
@@ -429,7 +421,7 @@ function renderPlans(list){
 }
 function updateLinks(){
   var p = PRODUCTS[plan];
-  document.getElementById('tg-txt').textContent = PROMO && promoAlive() ? 'Забрать скидку −'+PROMO_PCT+'% в Telegram' : 'Оформить курс в Telegram';
+  document.getElementById('tg-txt').textContent = PROMO && promoAlive() ? 'Забрать −'+PROMO_PCT+'% в Telegram' : 'Оформить курс в Telegram';
   // BotHelp запускает воронку только по своей ссылке; наш код уходит в поле campaign_code
   document.getElementById('tg').href = 'https://r.bothelp.io/tg?domain=' + BOT + '&start=' + BH_START + '&campaign_code=' + botCode(p.code);
 }
