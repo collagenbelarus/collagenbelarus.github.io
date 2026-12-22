@@ -3,6 +3,8 @@ import html, os, sys, json
 
 OUT = sys.argv[1]
 QUIZ = "https://collagenbelarus.github.io/?src=research&utm_source=site&utm_medium=research&utm_content="
+# Форма заявки на основном сайте (блок с формой на странице /forms)
+FORM = "https://collagenbelarus.by/forms?utm_source=site&utm_medium=research&utm_content={}#rec475088564"
 PIXEL = "641556504029209"
 
 SECH = "Первый МГМУ им. И.М. Сеченова"
@@ -145,7 +147,7 @@ fbq('init','""" + PIXEL + """');fbq('track','PageView');
 <header class="top"><div class="wrap top-in">
 <a href="index.html" class="brand"><img src="img/logo.png" alt="Colla Gen"><span>Collagen Belarus</span></a>
 <nav><a href="index.html#studies">Исследования</a><a href="index.html#shop">Купить</a></nav>
-<a class="btn btn-sm" href="{quiz}" data-cta>Подобрать курс</a>
+<a class="btn btn-sm" href="{form}" data-cta>Подать заявку</a>
 </div></header>
 """
 
@@ -171,6 +173,10 @@ def fill(**kw):
     return h
 
 
+def form(tag):
+    return FORM.format(tag)
+
+
 def quiz(tag):
     return QUIZ + tag
 
@@ -183,7 +189,7 @@ def shop(tag):
 <h2>Наши бестселлеры</h2>
 <p class="lead">Цены в белорусских рублях. Доставка по всей Беларуси, по Минску курьером — бесплатно от 200 BYN.</p>
 <div class="prods">{cards}</div>
-<div class="center"><a class="btn" href="{quiz(tag)}" data-cta>Подобрать курс за 1 минуту</a></div>
+<div class="center"><a class="btn" href="{form(tag + '-shop')}" data-cta>Подать заявку</a></div>
 </div></section>"""
 
 
@@ -202,14 +208,14 @@ def hub():
             cats.append(s["cat"])
     chips = '<button class="chip on" data-f="*">Все</button>' + "".join(f'<button class="chip" data-f="{e(c)}">{e(c)}</button>' for c in cats)
     t = "Исследования ПЕРВОГО ЖИВОГО КОЛЛАГЕНА® — Collagen Belarus"
-    body = fill(title=t, desc="12 клинических и лабораторных исследований ПЕРВОГО ЖИВОГО КОЛЛАГЕНА®: суставы, кожа, волосы, ЖКТ, обмен веществ.", quiz=quiz("hub"))
+    body = fill(title=t, desc="12 клинических и лабораторных исследований ПЕРВОГО ЖИВОГО КОЛЛАГЕНА®: суставы, кожа, волосы, ЖКТ, обмен веществ.", form=form("hub"))
     body += f"""
 <section class="hero"><div class="wrap hero-in">
 <div class="hero-txt">
 <p class="eyebrow">Клиническая доказательная база</p>
 <h1>ПЕРВЫЙ ЖИВОЙ КОЛЛАГЕН®</h1>
 <p class="hero-sub">12 научных исследований с подтверждённой эффективностью</p>
-<div class="hero-btns"><a class="btn" href="#studies">Смотреть исследования</a><a class="btn btn-ghost" href="{quiz('hub-hero')}" data-cta>Подобрать курс</a></div>
+<div class="hero-btns"><a class="btn" href="#studies">Смотреть исследования</a><a class="btn btn-ghost" href="{form('hub-hero')}" data-cta>Подать заявку</a></div>
 </div>
 <div class="hero-img"><img src="img/hero-jar.jpg" alt="ПЕРВЫЙ ЖИВОЙ КОЛЛАГЕН®"><span class="stamp">Работает!<br>Доказано</span></div>
 </div></section>
@@ -244,7 +250,7 @@ def page(i, s):
     pub = f'<p><a class="pub" href="{e(s["pub"])}" target="_blank" rel="noopener">Ссылка на публикацию ↗</a></p>' if s["pub"] else ""
     prev_s, next_s = S[i - 1], S[(i + 1) % len(S)]
     t = f"{s['title']} — исследование ПЕРВОГО ЖИВОГО КОЛЛАГЕНА®"
-    body = fill(title=e(t), desc=e("; ".join(s["card"])), quiz=quiz(s["slug"]))
+    body = fill(title=e(t), desc=e("; ".join(s["card"])), form=form(s["slug"]))
     body += f"""
 <section class="art-hero"><div class="wrap">
 <a href="index.html#studies" class="back">← Все исследования</a>
@@ -258,7 +264,7 @@ def page(i, s):
 <div class="blk res"><h2>Результаты</h2>{ul(s['results'])}</div>
 <div class="blk"><h2>Вывод</h2>{''.join(f'<p>{x}</p>' for x in s['concl'])}</div>
 <div class="blk"><h2>Руководил исследованием</h2>{''.join(f'<p>{e(x)}</p>' for x in s['leads'])}{pub}</div>
-<div class="cta-box"><div><h3>Подберём курс под вашу задачу</h3><p>4 вопроса — и рекомендация в Telegram, там же можно оформить заказ.</p></div><a class="btn" href="{quiz(s['slug'] + '-box')}" data-cta>Подобрать курс</a></div>
+<div class="cta-box"><div><h3>Подберём курс под вашу задачу</h3><p>Оставьте заявку на сайте — менеджер свяжется с вами и поможет с выбором.</p></div><a class="btn" href="{form(s['slug'] + '-box')}" data-cta>Подать заявку</a></div>
 <nav class="pager"><a href="{prev_s['slug']}.html">← {e(prev_s['title'])}</a><a href="{next_s['slug']}.html">{e(next_s['title'])} →</a></nav>
 </main>
 {shop(s['slug'])}
