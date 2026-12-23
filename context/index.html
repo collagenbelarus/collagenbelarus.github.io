@@ -11,6 +11,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Meta Pixel: тот же, что на collagenbelarus.by -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','301138665411722');fbq('track','PageView');
+</script>
 <!-- Яндекс.Метрика: вставить код счётчика сюда -->
 <style>
 :root{
@@ -305,11 +310,11 @@ footer a{color:var(--teal)}
 </div>
 
 <script>
-// Метки рекламы (utm_*, yclid, gclid) переносим в ссылки на форму и товары.
+// Метки рекламы (utm_*, yclid, gclid, fbclid) переносим в ссылки на форму и товары.
 // Если человек пришёл с рекламы, её метки заменяют метки по умолчанию, а кнопка остаётся в параметре btn.
 (function(){
   var q = new URLSearchParams(location.search), keep = [];
-  q.forEach(function(v,k){ if(/^utm_|^yclid$|^gclid$/.test(k)) keep.push([k,v]); });
+  q.forEach(function(v,k){ if(/^utm_|^yclid$|^gclid$|^fbclid$/.test(k)) keep.push([k,v]); });
   document.querySelectorAll('a[href^="https://collagenbelarus.by"]').forEach(function(a){
     var u = new URL(a.href), btn = u.searchParams.get('utm_content');
     if(btn) u.searchParams.set('btn', btn);
@@ -323,6 +328,11 @@ footer a{color:var(--teal)}
 // Цели для Метрики: заменить 00000000 на номер счётчика
 document.addEventListener('click', function(e){
   var a = e.target.closest('[data-goal]'); if(!a) return;
+  // Клик по кнопке — ещё не заявка. Lead отправляет сама форма на collagenbelarus.by
+  try {
+    if (a.dataset.goal === 'call') fbq('track', 'Contact');
+    else if (/^form_/.test(a.dataset.goal)) fbq('trackCustom', 'FormClick', {button: a.dataset.goal.slice(5)});
+  } catch(err) {}
   if (typeof ym === 'function') ym(00000000, 'reachGoal', a.dataset.goal);
 });
 </script>
